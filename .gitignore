@@ -1,0 +1,16 @@
+# Compiled output
+main
+obj/*.o
+
+# Zone.Identifier (Windows/WSL metadata)
+*:Zone.Identifier
+*.Zone.Identifier
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+*~
