@@ -2,11 +2,11 @@
 
 Implémentation en C du jeu de plateau **Carcassonne** jouable dans le terminal. 2 à 6 joueurs posent des tuiles pour construire un paysage, placent des meeples et marquent des points.
 
-```
-  ___                                                   
- / __|__ _ _ _ __ __ _ ______ ___ _ _  _ _  ___        
-| (__/ _` | '_/ _/ _` (_-<_-</ _ \ ' \| ' \/ -_)       
- \___\__,_|_| \__\__,_/__/__/\___/_||_|_||_\___|        
+![Plateau de 22 tuiles affiché par le jeu dans le terminal](docs/plateau.png)
+
+```bash
+git clone https://github.com/fvlekk/Carcassonne.git && cd Carcassonne
+make && ./main
 ```
 
 ---
@@ -158,56 +158,21 @@ make clean
 
 ---
 
-## Déploiement & Distribution
-
-Carcassonne est un jeu en console C — aucun serveur ni dépendance externe requis.
-
-### Linux / macOS / WSL
+<details>
+<summary>Installer gcc et make, ou jouer avec Docker</summary>
 
 ```bash
-git clone https://github.com/fvlekk/Carcassonne.git
-cd Carcassonne
-make
-./main
-```
-
-Prérequis :
-```bash
-# Ubuntu / Debian
-sudo apt install gcc make
-
-# macOS
-xcode-select --install
-```
-
-### Via Docker (sans gcc sur la machine)
-
-```dockerfile
-FROM gcc:latest
-WORKDIR /app
-COPY . .
-RUN make
-CMD ["./main"]
+sudo apt install gcc make      # Ubuntu / Debian
+xcode-select --install         # macOS
 ```
 
 ```bash
-docker build -t carcassonne .
-docker run -it carcassonne
+docker run -it --rm -v "$PWD":/app -w /app gcc:latest sh -c "make && ./main"
 ```
 
-> Le flag `-it` est obligatoire pour avoir un terminal interactif.
+Fonctionne sous Linux, macOS et WSL2, pas sous Windows natif.
 
-### Compatibilité
-
-| Environnement | Compatible |
-|---------------|------------|
-| Linux natif | Oui |
-| macOS | Oui |
-| WSL2 (Windows) | Oui |
-| Windows natif (MSVC) | Non (`termios.h` requis) |
-| Docker | Oui |
-
----
+</details>
 
 ## Licence
 
